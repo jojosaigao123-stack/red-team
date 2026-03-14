@@ -1,0 +1,95 @@
+﻿python : Traceback (most recent call last):
+所在位置 行:1 字符: 43
++ ... -project\red-team\backend" ; python verify_and_attack.py 2>&1 | Out-F ...
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\github-project\red-team\backend\verify_and_attack.py", line 92, in attack_telnet
+    welcome = s.recv(4096)
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "D:\github-project\red-team\backend\verify_and_attack.py", line 92, in attack_telnet
+    welcome = s.recv(4096)
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "D:\github-project\red-team\backend\verify_and_attack.py", line 103, in attack_telnet
+    prompt = s.recv(4096)
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "D:\github-project\red-team\backend\verify_and_attack.py", line 103, in attack_telnet
+    prompt = s.recv(4096)
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "D:\github-project\red-team\backend\verify_and_attack.py", line 103, in attack_telnet
+    prompt = s.recv(4096)
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "D:\github-project\red-team\backend\verify_and_attack.py", line 103, in attack_telnet
+    prompt = s.recv(4096)
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "D:\github-project\red-team\backend\verify_and_attack.py", line 103, in attack_telnet
+    prompt = s.recv(4096)
+TimeoutError: timed out
+
+============================================================
+HTB Meow - Complete Attack
+============================================================
+
+============================================================
+Step 1: Verify Protocol
+============================================================
+Target: 10.129.98.72:23
+
+[+] Connection established
+[-] Error: timed out
+
+[!] Warning: Protocol verification uncertain
+[*] Continuing anyway...
+
+============================================================
+Step 2: Attack Telnet
+============================================================
+
+[*] Trying: root:(empty password)
+  [-] Error: timed out
+
+[*] Trying: admin:(empty password)
+  [-] Error: timed out
+
+[*] Trying: user:(empty password)
+  Welcome (hex): fffd18fffd20fffd23fffd27...
+  Welcome (text):  #'...
+  [-] Error: timed out
+
+[*] Trying: guest:(empty password)
+  Welcome (hex): fffd18fffd20fffd23fffd27...
+  Welcome (text):  #'...
+  [-] Error: timed out
+
+[*] Trying: meow:(empty password)
+  Welcome (hex): fffd18fffd20fffd23fffd27...
+  Welcome (text):  #'...
+  [-] Error: timed out
+
+[*] Trying: administrator:(empty password)
+  Welcome (hex): fffd18fffd20fffd23fffd27...
+  Welcome (text):  #'...
+  [-] Error: timed out
+
+[*] Trying: test:(empty password)
+  Welcome (hex): fffd18fffd20fffd23fffd27...
+  Welcome (text):  #'...
+  [-] Error: timed out
+
+
+============================================================
+Attack Failed
+============================================================
+
+Possible issues:
+  1. Wrong username
+  2. Not empty password
+  3. Protocol encoding mismatch
+  4. Need to handle Telnet IAC commands

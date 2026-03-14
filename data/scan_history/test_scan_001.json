@@ -1,0 +1,87 @@
+{
+  "scan_id": "test_scan_001",
+  "target": "127.0.0.1",
+  "start_time": "2026-01-20T10:21:42.775655",
+  "end_time": "2026-01-20T10:21:42.775701",
+  "duration": 10.5,
+  "status": "completed",
+  "host_status": "unknown",
+  "hostname": null,
+  "open_ports": [
+    {
+      "port": 80,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "http"
+    },
+    {
+      "port": 443,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "https"
+    },
+    {
+      "port": 3389,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "ms-wbt-server"
+    }
+  ],
+  "services": [
+    {
+      "port": 80,
+      "service_name": "Apache",
+      "version": "2.4.49",
+      "banner": "Apache/2.4.49 (Win64)",
+      "ssl_enabled": false,
+      "ssl_version": null,
+      "cpe": "cpe:/a:apache:http_server:2.4.49"
+    }
+  ],
+  "os_info": {
+    "os_family": "Windows",
+    "os_name": "Windows 10",
+    "os_version": "10.0.19041",
+    "confidence": 95,
+    "ttl": 128
+  },
+  "cves": [
+    {
+      "cve_id": "CVE-2021-41773",
+      "severity": "CRITICAL",
+      "description": "Apache HTTP Server 2.4.49 路径遍历漏洞",
+      "cvss_score": 9.8,
+      "affected_versions": [
+        "2.4.49"
+      ],
+      "exploits_available": true,
+      "exploit_links": [
+        "https://github.com/exploit-db/exploitdb"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-0796",
+      "severity": "CRITICAL",
+      "description": "SMBGhost - Windows SMBv3 远程代码执行漏洞",
+      "cvss_score": 10.0,
+      "affected_versions": [
+        "Windows 10 1903",
+        "Windows 10 1909"
+      ],
+      "exploits_available": true,
+      "exploit_links": []
+    }
+  ],
+  "subdomains": [],
+  "directories": [],
+  "credentials": [],
+  "total_ports_scanned": 3,
+  "total_vulnerabilities": 2,
+  "critical_vulnerabilities": 2,
+  "high_vulnerabilities": 0,
+  "medium_vulnerabilities": 0,
+  "low_vulnerabilities": 0,
+  "risk_score": 95.0,
+  "errors": [],
+  "warnings": []
+}

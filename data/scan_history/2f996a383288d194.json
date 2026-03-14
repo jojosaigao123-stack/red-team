@@ -1,0 +1,28 @@
+{
+  "scan_id": "2f996a383288d194",
+  "target": "10.129.100.169",
+  "start_time": "2026-01-21T14:02:24.525701",
+  "end_time": "2026-01-21T14:02:33.181635",
+  "duration": 8.655934,
+  "status": "completed",
+  "host_status": "up",
+  "hostname": null,
+  "open_ports": [],
+  "services": [],
+  "os_info": null,
+  "cves": [],
+  "subdomains": [],
+  "directories": [],
+  "credentials": [],
+  "total_ports_scanned": 0,
+  "total_vulnerabilities": 0,
+  "critical_vulnerabilities": 0,
+  "high_vulnerabilities": 0,
+  "medium_vulnerabilities": 0,
+  "low_vulnerabilities": 0,
+  "risk_score": 0.0,
+  "errors": [
+    "端口扫描失败: Nmap failed: "
+  ],
+  "warnings": []
+}

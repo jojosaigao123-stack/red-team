@@ -1,0 +1,97 @@
+{
+  "scan_id": "8f9648b3e494dcc3",
+  "target": "10.129.103.202",
+  "start_time": "2026-01-22T08:27:52.452345",
+  "end_time": "2026-01-22T08:30:08.213340",
+  "duration": 135.760995,
+  "status": "completed",
+  "host_status": "up",
+  "hostname": null,
+  "open_ports": [
+    {
+      "port": 80,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "http"
+    }
+  ],
+  "services": [],
+  "os_info": null,
+  "cves": [],
+  "subdomains": [],
+  "directories": [
+    {
+      "path": null,
+      "status_code": null,
+      "size": null,
+      "is_sensitive": false,
+      "content_type": null
+    },
+    {
+      "path": null,
+      "status_code": null,
+      "size": null,
+      "is_sensitive": false,
+      "content_type": null
+    },
+    {
+      "path": null,
+      "status_code": null,
+      "size": null,
+      "is_sensitive": false,
+      "content_type": null
+    },
+    {
+      "path": null,
+      "status_code": null,
+      "size": null,
+      "is_sensitive": false,
+      "content_type": null
+    },
+    {
+      "path": null,
+      "status_code": null,
+      "size": null,
+      "is_sensitive": false,
+      "content_type": null
+    },
+    {
+      "path": null,
+      "status_code": null,
+      "size": null,
+      "is_sensitive": false,
+      "content_type": null
+    },
+    {
+      "path": null,
+      "status_code": null,
+      "size": null,
+      "is_sensitive": false,
+      "content_type": null
+    },
+    {
+      "path": null,
+      "status_code": null,
+      "size": null,
+      "is_sensitive": false,
+      "content_type": null
+    },
+    {
+      "path": null,
+      "status_code": null,
+      "size": null,
+      "is_sensitive": false,
+      "content_type": null
+    }
+  ],
+  "credentials": [],
+  "total_ports_scanned": 1,
+  "total_vulnerabilities": 1,
+  "critical_vulnerabilities": 0,
+  "high_vulnerabilities": 0,
+  "medium_vulnerabilities": 0,
+  "low_vulnerabilities": 0,
+  "risk_score": 0.0,
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web 漏洞扫描器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>🔍 Web 漏洞扫描器</h1>
+      <div class="header-actions">
+        <button class="btn-icon-only" id="settingsBtn" title="设置">⚙️</button>
+        <button class="btn-icon-only" id="historyBtn" title="历史记录">📋</button>
+        <div class="status-badge" id="statusBadge">
+          <span class="status-dot"></span>
+          <span class="status-text">就绪</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Config Panel -->
+      <section class="panel config-panel">
+        <h2>扫描配置</h2>
+        
+        <!-- 扫描模式切换 -->
+        <div class="scan-mode-toggle">
+          <button type="button" class="mode-btn active" data-mode="web" id="webModeBtn">
+            🌐 Web扫描
+          </button>
+          <button type="button" class="mode-btn" data-mode="host" id="hostModeBtn">
+            🖥️ 主机扫描
+          </button>
+        </div>
+        
+        <!-- Web扫描表单 -->
+        <form id="scanForm" class="scan-form" data-mode="web">
+          <div class="form-group">
+            <label for="target">目标 URL</label>
+            <input type="url" id="target" placeholder="https://example.com" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="maxDepth">爬取深度</label>
+              <input type="number" id="maxDepth" value="3" min="1" max="10">
+            </div>
+            <div class="form-group">
+              <label for="maxPages">最大页面数</label>
+              <input type="number" id="maxPages" value="100" min="1" max="1000">
+            </div>
+            <div class="form-group">
+              <label for="concurrency">并发数</label>
+              <input type="number" id="concurrency" value="5" min="1" max="20">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>漏洞检测类型</label>
+            <div class="checkbox-group vuln-types">
+              <label class="checkbox">
+                <input type="checkbox" id="enableXSS" checked>
+                <span>XSS (跨站脚本)</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="enableSQLi" checked>
+                <span>SQL 注入 (1-20列自动探测)</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="enablePathTraversal" checked>
+                <span>路径遍历</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="enableCSRF" checked>
+                <span>CSRF</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="enableSSRF" checked>
+                <span>SSRF</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="enableCVE" checked>
+                <span>CVE/Nday 漏洞 (智能检测)</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="enableHeaders" checked>
+                <span>安全头检测</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="enablePorts">
+                <span>端口扫描</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="enableSensitive" checked>
+                <span>敏感信息泄露</span>
+              </label>
+            </div>
+            <small class="form-hint">💡 CVE检测已升级：自动检测HTTP/2、HTTP/3、模块等条件，减少误报</small>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox vision-toggle">
+              <input type="checkbox" id="useVision" checked>
+              <span>🎯 启用视觉模式 (AI模拟人类点击)</span>
+            </label>
+            <small class="form-hint">使用视觉大模型分析页面截图，模拟人类点击行为探索网站</small>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox smart-crawler-toggle">
+              <input type="checkbox" id="useSmartCrawler" checked>
+              <span>🤖 启用智能爬虫 (自动去重，效率提升7倍)</span>
+            </label>
+            <small class="form-hint">自动跳过重复页面，优先爬取高价值页面（登录、管理后台、上传等）</small>
+            
+            <!-- 智能爬虫高级选项 -->
+            <div class="smart-crawler-options" id="smartCrawlerOptions" style="margin-top: 10px; padding-left: 24px;">
+              <div class="form-row" style="gap: 10px;">
+                <div class="form-group" style="flex: 1;">
+                  <label for="maxListPages" style="font-size: 12px;">最多列表页</label>
+                  <input type="number" id="maxListPages" value="5" min="1" max="20" style="padding: 6px;">
+                  <small class="form-hint" style="font-size: 11px;">默认5个</small>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                  <label for="maxDetailPages" style="font-size: 12px;">最多详情页</label>
+                  <input type="number" id="maxDetailPages" value="10" min="1" max="50" style="padding: 6px;">
+                  <small class="form-hint" style="font-size: 11px;">默认10个</small>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                  <label for="minValueScore" style="font-size: 12px;">最低价值分数</label>
+                  <input type="number" id="minValueScore" value="0.3" min="0" max="1" step="0.1" style="padding: 6px;">
+                  <small class="form-hint" style="font-size: 11px;">0-1，默认0.3</small>
+                </div>
+              </div>
+              <label class="checkbox" style="margin-top: 8px;">
+                <input type="checkbox" id="useAIEvaluation">
+                <span style="font-size: 13px;">使用AI评估页面价值（需要API key，更准确但更慢）</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox login-bruteforce-toggle">
+              <input type="checkbox" id="enableLoginBruteforce" checked>
+              <span>🔐 启用登录爆破 (自动检测登录表单并测试弱密码)</span>
+            </label>
+            <small class="form-hint">检测到登录表单时自动执行弱密码爆破，内置315个密码 × 90个用户名 = 28,350种组合</small>
+            
+            <!-- 登录爆破高级选项 -->
+            <div class="login-bruteforce-options" id="loginBruteforceOptions" style="margin-top: 10px; padding-left: 24px;">
+              <div class="form-row" style="gap: 10px;">
+                <div class="form-group" style="flex: 1;">
+                  <label for="bruteforceMaxAttempts" style="font-size: 12px;">最大尝试次数</label>
+                  <input type="number" id="bruteforceMaxAttempts" value="30" min="1" max="1000" style="padding: 6px;">
+                  <small class="form-hint" style="font-size: 11px;">默认30次</small>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                  <label for="bruteforceDelay" style="font-size: 12px;">延迟(秒)</label>
+                  <input type="number" id="bruteforceDelay" value="0.5" min="0" max="10" step="0.1" style="padding: 6px;">
+                  <small class="form-hint" style="font-size: 11px;">避免触发WAF</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="crawlSpeed">爬取速度</label>
+            <select id="crawlSpeed">
+              <option value="fast" selected>快速模式 (推荐)</option>
+              <option value="turbo">极速模式 (可能被检测)</option>
+              <option value="balanced">平衡模式 (更隐蔽)</option>
+              <option value="stealth">隐蔽模式 (最慢)</option>
+            </select>
+            <small class="form-hint">
+              💡 快速: 2-3秒/页 | 极速: 0.5-1秒/页 | 平衡: 4-6秒/页 | 隐蔽: 10-15秒/页
+            </small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="startBtn" class="btn btn-primary">
+              <span class="btn-icon">▶</span> 开始扫描
+            </button>
+            <button type="button" id="resumeBtn" class="btn btn-success" style="display: none;">
+              <span class="btn-icon">↻</span> 继续扫描
+            </button>
+            <button type="button" id="stopBtn" class="btn btn-danger" disabled>
+              <span class="btn-icon">■</span> 停止扫描
+            </button>
+          </div>
+        </form>
+
+        <!-- 主机扫描表单 -->
+        <form id="hostScanForm" class="scan-form" data-mode="host" style="display: none;">
+          <div class="form-group">
+            <label for="hostTarget">目标主机</label>
+            <input type="text" id="hostTarget" placeholder="10.129.95.90 或 192.168.1.0/24" required>
+            <small class="form-hint">支持: 单个IP、IP范围(1-10)、CIDR(192.168.1.0/24)、域名</small>
+          </div>
+
+          <div class="form-group">
+            <label for="scanMode">扫描模式</label>
+            <select id="scanMode">
+              <option value="quick">快速扫描 (TOP 100端口, 30-60秒)</option>
+              <option value="standard">标准扫描 (TOP 1000端口, 2-5分钟)</option>
+              <option value="full">完整扫描 (1-65535端口, 15-30分钟)</option>
+              <option value="stealth">隐蔽扫描 (规避检测)</option>
+              <option value="htb" selected>HTB模式 (推荐用于HTB靶机)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>扫描功能</label>
+            <div class="checkbox-group">
+              <label class="checkbox">
+                <input type="checkbox" id="enableServiceDetection" checked>
+                <span>服务版本检测</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="enableOSDetection" checked>
+                <span>操作系统识别</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="enableCVEScan">
+                <span>CVE漏洞扫描 (Phase 2)</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="enableWebScan">
+                <span>Web服务扫描 (Phase 2)</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="enableSubdomainEnum">
+                <span>子域名枚举 (Phase 3)</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="enableDirectoryBrute">
+                <span>目录爆破 (Phase 3)</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="enableCredentialTest">
+                <span>弱密码测试 (Phase 3)</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" id="enableExploit">
+                <span>漏洞利用 (Phase 4)</span>
+              </label>
+            </div>
+            <small class="form-hint">💡 Phase 1功能已完成，其他功能开发中</small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="hostStartBtn" class="btn btn-primary">
+              <span class="btn-icon">▶</span> 开始扫描
+            </button>
+            <button type="button" id="hostStopBtn" class="btn btn-danger" disabled>
+              <span class="btn-icon">■</span> 停止扫描
+            </button>
+            <button type="button" id="hostHistoryBtn" class="btn btn-secondary">
+              <span class="btn-icon">📜</span> 扫描历史
+            </button>
+          </div>
+        </form>
+
+        <!-- Resumable Scans -->
+        <div class="resumable-scans" id="resumableScans" style="display: none;">
+          <h3>可继续的扫描</h3>
+          <div class="resumable-list" id="resumableList"></div>
+        </div>
+      </section>
+
+      <!-- 扫描历史模态框 -->
+      <div id="scanHistoryModal" class="modal">
+        <div class="modal-content modal-large">
+          <div class="modal-header">
+            <h2>📜 扫描历史</h2>
+            <button class="btn-close" onclick="closeHistoryModal()">×</button>
+          </div>
+          <div style="padding: 20px;">
+            <div id="scanHistoryList" class="history-list">
+              <div class="empty-state">加载中...</div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-secondary" onclick="closeHistoryModal()">关闭</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Panel -->
+      <section class="panel progress-panel">
+        <h2>扫描进度</h2>
+        <div class="progress-stats">
+          <div class="stat">
+            <span class="stat-value" id="statPhase">-</span>
+            <span class="stat-label">当前阶段</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statPages">0/0</span>
+            <span class="stat-label">已爬取/发现</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statVulns">0</span>
+            <span class="stat-label">发现漏洞</span>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <!-- 技术栈信息 -->
+        <div class="tech-stack-panel" id="techStackPanel" style="display: none;">
+          <h3>🔧 检测到的技术栈</h3>
+          <div class="tech-stack-content" id="techStackContent"></div>
+        </div>
+      </section>
+
+      <!-- 主机扫描结果面板 -->
+      <section class="panel host-results-panel" id="hostResultsPanel" style="display: none;">
+        <h2>主机扫描结果</h2>
+        
+        <!-- 主机信息卡片 -->
+        <div class="host-info-card" id="hostInfoCard">
+          <div class="host-info-row">
+            <div class="host-info-item">
+              <span class="host-info-label">目标:</span>
+              <span class="host-info-value" id="hostTargetValue">-</span>
+            </div>
+            <div class="host-info-item">
+              <span class="host-info-label">状态:</span>
+              <span class="host-info-value host-status" id="hostStatusValue">-</span>
+            </div>
+            <div class="host-info-item">
+              <span class="host-info-label">操作系统:</span>
+              <span class="host-info-value" id="hostOSValue">-</span>
+            </div>
+            <div class="host-info-item">
+              <span class="host-info-label">扫描时长:</span>
+              <span class="host-info-value" id="hostDurationValue">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 扫描阶段进度 -->
+        <div class="scan-phases" id="scanPhases">
+          <div class="phase-item" data-phase="host_discovery">
+            <span class="phase-icon">🔍</span>
+            <span class="phase-name">主机发现</span>
+            <span class="phase-status">等待中</span>
+          </div>
+          <div class="phase-item" data-phase="port_scan">
+            <span class="phase-icon">🔌</span>
+            <span class="phase-name">端口扫描</span>
+            <span class="phase-status">等待中</span>
+          </div>
+          <div class="phase-item" data-phase="service_detection">
+            <span class="phase-icon">🔧</span>
+            <span class="phase-name">服务检测</span>
+            <span class="phase-status">等待中</span>
+          </div>
+          <div class="phase-item" data-phase="os_detection">
+            <span class="phase-icon">💻</span>
+            <span class="phase-name">OS识别</span>
+            <span class="phase-status">等待中</span>
+          </div>
+        </div>
+
+        <!-- 结果标签页 -->
+        <div class="tabs">
+          <button class="tab active" data-tab="ports">开放端口 (<span id="portCount">0</span>)</button>
+          <button class="tab" data-tab="services">服务 (<span id="serviceCount">0</span>)</button>
+          <button class="tab" data-tab="vulnerabilities">漏洞 (<span id="vulnCountHost">0</span>)</button>
+          <button class="tab" data-tab="hostLogs">日志</button>
+        </div>
+
+        <!-- 端口列表 -->
+        <div class="tab-content active" id="portsTab">
+          <div class="ports-list" id="portsList">
+            <div class="empty-state">暂无发现开放端口</div>
+          </div>
+        </div>
+
+        <!-- 服务列表 -->
+        <div class="tab-content" id="servicesTab">
+          <div class="services-list" id="servicesList">
+            <div class="empty-state">暂无检测到服务</div>
+          </div>
+        </div>
+
+        <!-- 漏洞列表 -->
+        <div class="tab-content" id="vulnerabilitiesTab">
+          <div class="vulnerabilities-list" id="vulnerabilitiesList">
+            <div class="empty-state">暂无发现漏洞</div>
+          </div>
+        </div>
+
+        <!-- 主机扫描日志 -->
+        <div class="tab-content" id="hostLogsTab">
+          <div class="log-list" id="hostLogList">
+            <div class="log-entry info">[系统] 等待开始扫描...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live View Panel (Vision Mode) -->
+      <section class="panel live-view-panel" id="liveViewPanel" style="display: none;">
+        <h2>🎯 实时视觉</h2>
+        <div class="live-view-container">
+          <div class="live-screenshot-wrapper">
+            <img id="liveScreenshot" class="live-screenshot" alt="页面截图">
+            <div id="elementOverlay" class="element-overlay"></div>
+            <div id="clickIndicator" class="click-indicator"></div>
+          </div>
+          <div class="live-info">
+            <div class="live-url" id="liveUrl">-</div>
+            <div class="live-action" id="liveAction">等待开始...</div>
+          </div>
+          <div class="elements-list" id="elementsList">
+            <div class="elements-header">识别到的元素</div>
+            <div class="elements-items" id="elementsItems"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Panel -->
+      <section class="panel results-panel">
+        <h2>扫描结果</h2>
+        <div class="tabs">
+          <button class="tab active" data-tab="vulns">漏洞 (<span id="vulnCount">0</span>)</button>
+          <button class="tab" data-tab="pages">页面 (<span id="pageCount">0</span>)</button>
+          <button class="tab" data-tab="logs">日志</button>
+        </div>
+        
+        <div class="tab-content active" id="vulnsTab">
+          <!-- 漏洞筛选器 -->
+          <div class="vuln-filters">
+            <div class="filter-group">
+              <label>严重程度:</label>
+              <select id="severityFilter" onchange="filterVulnerabilities()">
+                <option value="all">全部</option>
+                <option value="critical">严重 (Critical)</option>
+                <option value="high">高危 (High)</option>
+                <option value="medium">中危 (Medium)</option>
+                <option value="low">低危 (Low)</option>
+                <option value="info">信息 (Info)</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>漏洞类型:</label>
+              <select id="typeFilter" onchange="filterVulnerabilities()">
+                <option value="all">全部</option>
+                <option value="xss">XSS</option>
+                <option value="sqli">SQL注入</option>
+                <option value="cve">CVE</option>
+                <option value="path_traversal">路径遍历</option>
+                <option value="csrf">CSRF</option>
+                <option value="ssrf">SSRF</option>
+                <option value="sensitive">敏感信息</option>
+                <option value="headers">安全头</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>搜索:</label>
+              <input type="text" id="searchFilter" placeholder="搜索URL或描述..." oninput="filterVulnerabilities()">
+            </div>
+            <button class="btn btn-small btn-secondary" onclick="clearFilters()">清除筛选</button>
+          </div>
+          <div class="vuln-list" id="vulnList">
+            <div class="empty-state">暂无发现漏洞</div>
+          </div>
+        </div>
+        
+        <div class="tab-content" id="pagesTab">
+          <div class="page-list" id="pageList">
+            <div class="empty-state">暂无爬取页面</div>
+          </div>
+        </div>
+        
+        <div class="tab-content" id="logsTab">
+          <div class="log-list" id="logList">
+            <div class="log-entry info">[系统] 等待开始扫描...</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Summary Modal -->
+    <div class="modal" id="summaryModal">
+      <div class="modal-content">
+        <h2>扫描完成</h2>
+        <div class="summary" id="summaryContent"></div>
+        <button class="btn btn-primary" onclick="closeSummary()">关闭</button>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+      <div class="modal-content modal-large">
+        <div class="modal-header">
+          <h2>⚙️ 设置</h2>
+          <button class="btn-close" onclick="closeSettings()">×</button>
+        </div>
+        <div class="settings-form">
+          <!-- API 配置 -->
+          <div class="form-section">
+            <h3>🔑 API 配置</h3>
+            <div class="form-group">
+              <label for="apiKey">API Key</label>
+              <div class="input-with-btn">
+                <input type="password" id="apiKey" placeholder="sk-xxxxxxxxxxxxxxxx">
+                <button type="button" class="btn-small" onclick="toggleApiKeyVisibility()">👁️</button>
+              </div>
+              <small class="form-hint">从 <a href="https://bailian.console.aliyun.com/" target="_blank">阿里云百炼平台</a> 或 <a href="https://platform.openai.com/" target="_blank">OpenAI</a> 获取</small>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="llmProvider">LLM 提供商</label>
+                <select id="llmProvider" onchange="onProviderChange()">
+                  <option value="qwen">Qwen (通义千问)</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="ollama">Ollama (本地)</option>
+                  <option value="custom">自定义</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="llmModel">文本模型</label>
+                <select id="llmModel">
+                  <option value="qwen-turbo">qwen-turbo (快速)</option>
+                  <option value="qwen-plus">qwen-plus (均衡)</option>
+                  <option value="qwen-max">qwen-max (强力)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="llmBaseUrl">API 地址</label>
+              <input type="url" id="llmBaseUrl" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1">
+              <small class="form-hint">Ollama 默认: http://localhost:11434/v1</small>
+            </div>
+          </div>
+
+          <!-- 视觉模型配置 -->
+          <div class="form-section">
+            <h3>👁️ 视觉模型配置</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="visionProvider">视觉模型提供商</label>
+                <select id="visionProvider" onchange="onVisionProviderChange()">
+                  <option value="qwen">Qwen-VL (通义千问)</option>
+                  <option value="openai">GPT-4 Vision</option>
+                  <option value="ollama">Ollama (本地)</option>
+                  <option value="disabled">禁用视觉</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="visionModel">视觉模型</label>
+                <select id="visionModel">
+                  <option value="qwen-vl-plus">qwen-vl-plus (推荐)</option>
+                  <option value="qwen-vl-max">qwen-vl-max (强力)</option>
+                </select>
+              </div>
+            </div>
+            <small class="form-hint">💡 本地推荐: llava, bakllava, minicpm-v (需要 Ollama 安装对应模型)</small>
+          </div>
+
+          <!-- 代理配置 -->
+          <div class="form-section">
+            <h3>🌐 网络代理</h3>
+            <div class="form-group">
+              <label class="checkbox">
+                <input type="checkbox" id="enableProxy">
+                <span>启用代理</span>
+              </label>
+            </div>
+            <div class="form-group" id="proxySettings" style="display: none;">
+              <label for="proxyUrl">代理地址</label>
+              <input type="text" id="proxyUrl" placeholder="http://127.0.0.1:7890">
+              <small class="form-hint">支持 HTTP/HTTPS/SOCKS5 代理，用于访问 API</small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="closeSettings()">取消</button>
+            <button type="button" class="btn btn-primary" onclick="saveSettings()">保存设置</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- History Modal -->
+    <div class="modal" id="historyModal">
+      <div class="modal-content modal-large">
+        <div class="modal-header">
+          <h2>📋 扫描历史</h2>
+          <button class="btn-close" onclick="closeHistory()">×</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="empty-state">加载中...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- API Key Warning -->
+    <div class="api-key-warning" id="apiKeyWarning" style="display: none;">
+      <span>⚠️ 未配置 API Key</span>
+      <button class="btn btn-small btn-warning" onclick="openSettings()">立即配置</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=2"></script>
+  <script src="webshell.js?v=2"></script>
+  <script src="smart-verify.js?v=2"></script>
+</body>
+</html>

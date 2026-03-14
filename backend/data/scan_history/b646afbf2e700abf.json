@@ -1,0 +1,33 @@
+{
+  "scan_id": "b646afbf2e700abf",
+  "target": "10.129.103.159",
+  "start_time": "2026-01-22T06:40:46.153796",
+  "end_time": "2026-01-22T06:43:05.689826",
+  "duration": 139.53603,
+  "status": "completed",
+  "host_status": "up",
+  "hostname": null,
+  "open_ports": [
+    {
+      "port": 6379,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "unknown"
+    }
+  ],
+  "services": [],
+  "os_info": null,
+  "cves": [],
+  "subdomains": [],
+  "directories": [],
+  "credentials": [],
+  "total_ports_scanned": 1,
+  "total_vulnerabilities": 0,
+  "critical_vulnerabilities": 0,
+  "high_vulnerabilities": 0,
+  "medium_vulnerabilities": 0,
+  "low_vulnerabilities": 0,
+  "risk_score": 0.0,
+  "errors": [],
+  "warnings": []
+}

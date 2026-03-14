@@ -1,0 +1,42 @@
+[13:45:33] [INFO] Starting concurrent attacks on all services...
+[13:45:33] [ATTACK] Starting MySQL attack...
+[13:45:33] [ATTACK] Starting Redis attack...
+[13:45:33] [ATTACK] Starting MongoDB attack...
+[13:45:33] [ATTACK] Starting PostgreSQL attack...
+[13:45:33] [ATTACK] Starting FTP attack...
+[13:45:33] [ATTACK] Starting SSH attack...
+[13:45:33] [ATTACK] Starting Telnet attack...
+[13:45:33] [INFO] paramiko not installed (optional)
+[13:45:33] [ERROR] telnetlib not available
+[13:45:33] [INFO] FTP: Testing anonymous login...
+[13:45:33] [INFO] PostgreSQL: Testing postgres/(empty)
+[13:45:33] [INFO] MySQL: Testing root/(empty)
+[13:45:33] [INFO] Redis: Testing no password...
+[13:45:33] [INFO] MongoDB: Testing no auth...
+[13:45:38] [INFO] FTP: Testing admin/admin
+[13:45:38] [INFO] PostgreSQL: Testing postgres/postgres
+[13:45:38] [FAIL] Redis connection failed: Timeout reading from socket
+[13:45:38] [FAIL] MongoDB connection failed: No servers found yet, Timeout: 5.0s, Topology Description: <TopologyDescription id: 696c737dcbebaac0b043dfd2, topology_type: Unknown, servers: [<ServerDescription ('51cg1.com', 27017) server_type: Unknown, rtt: None>]>
+[13:45:43] [INFO] FTP: Testing admin/123456
+[13:45:43] [INFO] PostgreSQL: Testing postgres/123456
+[13:45:48] [INFO] FTP: Testing admin/password
+[13:45:48] [INFO] PostgreSQL: Testing postgres/admin
+[13:45:53] [INFO] FTP: Testing admin/ftp
+[13:45:53] [INFO] PostgreSQL: Testing postgres/password
+[13:45:58] [INFO] FTP: Testing ftp/admin
+[13:45:58] [FAIL] PostgreSQL: All passwords failed
+[13:45:59] [INFO] MySQL: Testing root/root
+[13:46:03] [INFO] FTP: Testing ftp/123456
+[13:46:08] [INFO] FTP: Testing ftp/password
+[13:46:13] [INFO] FTP: Testing ftp/ftp
+[13:46:18] [INFO] FTP: Testing root/admin
+[13:46:23] [INFO] FTP: Testing root/123456
+[13:46:26] [INFO] MySQL: Testing root/123456
+[13:46:28] [INFO] FTP: Testing root/password
+[13:46:33] [INFO] FTP: Testing root/ftp
+[13:46:38] [FAIL] FTP: All attempts failed
+[13:46:51] [INFO] MySQL: Testing root/admin
+[13:48:23] [INFO] MySQL: Testing root/password
+[13:48:49] [INFO] MySQL: Testing root/mysql
+[13:49:14] [INFO] MySQL: Testing root/123456789
+[13:50:45] [FAIL] MySQL: All passwords failed

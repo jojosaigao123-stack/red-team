@@ -1,0 +1,419 @@
+{
+  "scan_id": "6d966081821637ff",
+  "target": "127.0.0.1",
+  "start_time": "2026-01-20T11:15:24.081323",
+  "end_time": "2026-01-20T11:18:49.371231",
+  "duration": 205.289908,
+  "status": "completed",
+  "host_status": "up",
+  "hostname": null,
+  "open_ports": [
+    {
+      "port": 135,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "msrpc"
+    },
+    {
+      "port": 445,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "microsoft-ds"
+    },
+    {
+      "port": 2179,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "vmrdp"
+    },
+    {
+      "port": 3306,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "mysql"
+    },
+    {
+      "port": 3389,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "ms-wbt-server"
+    },
+    {
+      "port": 5040,
+      "protocol": "tcp",
+      "state": "open",
+      "service": null
+    },
+    {
+      "port": 7511,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "pafec-lm"
+    },
+    {
+      "port": 7680,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "pando-pub"
+    },
+    {
+      "port": 7892,
+      "protocol": "tcp",
+      "state": "open",
+      "service": null
+    },
+    {
+      "port": 7893,
+      "protocol": "tcp",
+      "state": "open",
+      "service": null
+    },
+    {
+      "port": 7897,
+      "protocol": "tcp",
+      "state": "open",
+      "service": null
+    },
+    {
+      "port": 8000,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "http-alt"
+    },
+    {
+      "port": 8475,
+      "protocol": "tcp",
+      "state": "open",
+      "service": null
+    },
+    {
+      "port": 10000,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "snet-sensor-mgmt"
+    }
+  ],
+  "services": [
+    {
+      "port": 135,
+      "service_name": "msrpc",
+      "version": "Microsoft Windows RPC",
+      "banner": "",
+      "ssl_enabled": false,
+      "ssl_version": null,
+      "cpe": "cpe:/o:microsoft:windows"
+    },
+    {
+      "port": 445,
+      "service_name": "microsoft-ds",
+      "version": "",
+      "banner": "",
+      "ssl_enabled": false,
+      "ssl_version": null,
+      "cpe": null
+    },
+    {
+      "port": 2179,
+      "service_name": "vmrdp",
+      "version": "",
+      "banner": "",
+      "ssl_enabled": false,
+      "ssl_version": null,
+      "cpe": null
+    },
+    {
+      "port": 3306,
+      "service_name": "mysql",
+      "version": "MySQL 8.0.40",
+      "banner": "",
+      "ssl_enabled": false,
+      "ssl_version": null,
+      "cpe": "cpe:/a:mysql:mysql:8.0.40"
+    },
+    {
+      "port": 3389,
+      "service_name": "ms-wbt-server",
+      "version": "",
+      "banner": "",
+      "ssl_enabled": false,
+      "ssl_version": null,
+      "cpe": null
+    },
+    {
+      "port": 7511,
+      "service_name": "pafec-lm",
+      "version": "",
+      "banner": "",
+      "ssl_enabled": false,
+      "ssl_version": null,
+      "cpe": null
+    },
+    {
+      "port": 7680,
+      "service_name": "pando-pub",
+      "version": "",
+      "banner": "",
+      "ssl_enabled": false,
+      "ssl_version": null,
+      "cpe": null
+    },
+    {
+      "port": 7897,
+      "service_name": "unknown",
+      "version": "",
+      "banner": "",
+      "ssl_enabled": false,
+      "ssl_version": null,
+      "cpe": null
+    },
+    {
+      "port": 8000,
+      "service_name": "http",
+      "version": "Uvicorn",
+      "banner": "",
+      "ssl_enabled": false,
+      "ssl_version": null,
+      "cpe": "cpe:/a:encode:uvicorn"
+    },
+    {
+      "port": 8475,
+      "service_name": "unknown",
+      "version": "",
+      "banner": "",
+      "ssl_enabled": false,
+      "ssl_version": null,
+      "cpe": null
+    },
+    {
+      "port": 10000,
+      "service_name": "snet-sensor-mgmt",
+      "version": "",
+      "banner": "",
+      "ssl_enabled": false,
+      "ssl_version": null,
+      "cpe": null
+    }
+  ],
+  "os_info": {
+    "os_family": "Windows",
+    "os_name": "Microsoft Windows 10 1607 - 11 23H2",
+    "os_version": "",
+    "confidence": 100.0,
+    "ttl": 0
+  },
+  "cves": [
+    {
+      "cve_id": "CVE-2022-26809",
+      "severity": "critical",
+      "description": "Microsoft Windows RPC Runtime Remote Code Execution Vulnerability",
+      "cvss_score": 9.8,
+      "affected_versions": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "exploits_available": true,
+      "exploit_links": []
+    },
+    {
+      "cve_id": "CVE-2022-26923",
+      "severity": "high",
+      "description": "Active Directory Domain Services Elevation of Privilege Vulnerability",
+      "cvss_score": 8.8,
+      "affected_versions": [
+        "Windows Server 2008-2022"
+      ],
+      "exploits_available": true,
+      "exploit_links": []
+    },
+    {
+      "cve_id": "CVE-2020-0796",
+      "severity": "critical",
+      "description": "SMBv3 Client/Server Remote Code Execution Vulnerability (SMBGhost)",
+      "cvss_score": 10.0,
+      "affected_versions": [
+        "Windows 10 1903",
+        "Windows 10 1909",
+        "Windows Server 1903",
+        "Windows Server 1909"
+      ],
+      "exploits_available": true,
+      "exploit_links": []
+    },
+    {
+      "cve_id": "CVE-2017-0143",
+      "severity": "critical",
+      "description": "Windows SMB Remote Code Execution Vulnerability (EternalBlue)",
+      "cvss_score": 8.1,
+      "affected_versions": [
+        "Windows XP",
+        "Windows 7",
+        "Windows 8",
+        "Windows Server 2003-2012"
+      ],
+      "exploits_available": true,
+      "exploit_links": []
+    },
+    {
+      "cve_id": "CVE-2017-0144",
+      "severity": "critical",
+      "description": "Windows SMB Remote Code Execution Vulnerability (EternalBlue variant)",
+      "cvss_score": 8.1,
+      "affected_versions": [
+        "Windows Vista-10",
+        "Windows Server 2008-2016"
+      ],
+      "exploits_available": true,
+      "exploit_links": []
+    },
+    {
+      "cve_id": "CVE-2020-1206",
+      "severity": "high",
+      "description": "Windows SMBv3 Client/Server Information Disclosure Vulnerability",
+      "cvss_score": 7.5,
+      "affected_versions": [
+        "Windows 10",
+        "Windows Server 2016-2019"
+      ],
+      "exploits_available": false,
+      "exploit_links": []
+    },
+    {
+      "cve_id": "CVE-2023-21980",
+      "severity": "high",
+      "description": "MySQL Server Vulnerability in InnoDB",
+      "cvss_score": 7.5,
+      "affected_versions": [
+        "MySQL 5.7.x",
+        "MySQL 8.0.x"
+      ],
+      "exploits_available": false,
+      "exploit_links": []
+    },
+    {
+      "cve_id": "CVE-2023-22084",
+      "severity": "high",
+      "description": "MySQL Server Vulnerability in Server: InnoDB",
+      "cvss_score": 7.5,
+      "affected_versions": [
+        "MySQL 8.0.34"
+      ],
+      "exploits_available": false,
+      "exploit_links": []
+    },
+    {
+      "cve_id": "CVE-2024-20960",
+      "severity": "high",
+      "description": "MySQL Server Vulnerability in Server: Optimizer",
+      "cvss_score": 7.1,
+      "affected_versions": [
+        "MySQL 8.0.35-8.0.36"
+      ],
+      "exploits_available": false,
+      "exploit_links": []
+    },
+    {
+      "cve_id": "CVE-2012-2122",
+      "severity": "critical",
+      "description": "MySQL Authentication Bypass",
+      "cvss_score": 9.8,
+      "affected_versions": [
+        "MySQL 5.1.x-5.5.23"
+      ],
+      "exploits_available": true,
+      "exploit_links": []
+    },
+    {
+      "cve_id": "CVE-2021-41773",
+      "severity": "critical",
+      "description": "Apache HTTP Server 2.4.49 Path Traversal and RCE",
+      "cvss_score": 9.8,
+      "affected_versions": [
+        "Apache 2.4.49"
+      ],
+      "exploits_available": true,
+      "exploit_links": []
+    },
+    {
+      "cve_id": "CVE-2021-42013",
+      "severity": "critical",
+      "description": "Apache HTTP Server 2.4.50 Path Traversal and RCE",
+      "cvss_score": 9.8,
+      "affected_versions": [
+        "Apache 2.4.50"
+      ],
+      "exploits_available": true,
+      "exploit_links": []
+    },
+    {
+      "cve_id": "CVE-2022-31813",
+      "severity": "high",
+      "description": "Apache HTTP Server mod_proxy X-Forwarded-For Dropped by Hop-by-hop Mechanism",
+      "cvss_score": 7.5,
+      "affected_versions": [
+        "Apache 2.4.53"
+      ],
+      "exploits_available": false,
+      "exploit_links": []
+    },
+    {
+      "cve_id": "CVE-2023-25690",
+      "severity": "critical",
+      "description": "Apache HTTP Server mod_proxy HTTP Request Smuggling",
+      "cvss_score": 9.8,
+      "affected_versions": [
+        "Apache 2.4.0-2.4.55"
+      ],
+      "exploits_available": true,
+      "exploit_links": []
+    }
+  ],
+  "subdomains": [],
+  "directories": [
+    {
+      "path": null,
+      "status_code": null,
+      "size": null,
+      "is_sensitive": false,
+      "content_type": null
+    },
+    {
+      "path": null,
+      "status_code": null,
+      "size": null,
+      "is_sensitive": false,
+      "content_type": null
+    },
+    {
+      "path": null,
+      "status_code": null,
+      "size": null,
+      "is_sensitive": false,
+      "content_type": null
+    },
+    {
+      "path": null,
+      "status_code": null,
+      "size": null,
+      "is_sensitive": false,
+      "content_type": null
+    },
+    {
+      "path": null,
+      "status_code": null,
+      "size": null,
+      "is_sensitive": false,
+      "content_type": null
+    }
+  ],
+  "credentials": [],
+  "total_ports_scanned": 14,
+  "total_vulnerabilities": 15,
+  "critical_vulnerabilities": 8,
+  "high_vulnerabilities": 6,
+  "medium_vulnerabilities": 0,
+  "low_vulnerabilities": 0,
+  "risk_score": 76.66,
+  "errors": [],
+  "warnings": []
+}

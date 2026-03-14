@@ -1,0 +1,189 @@
+[
+  {
+    "scan_id": "8f9648b3e494dcc3",
+    "target": "10.129.103.202",
+    "start_time": "2026-01-22T08:27:52.452345",
+    "end_time": "2026-01-22T08:30:08.213340",
+    "status": "completed",
+    "total_vulnerabilities": 1,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "b646afbf2e700abf",
+    "target": "10.129.103.159",
+    "start_time": "2026-01-22T06:40:46.153796",
+    "end_time": "2026-01-22T06:43:05.689826",
+    "status": "completed",
+    "total_vulnerabilities": 0,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "ad31566249e60dab",
+    "target": "10.129.103.139",
+    "start_time": "2026-01-22T05:35:40.754700",
+    "end_time": "2026-01-22T05:37:39.221703",
+    "status": "completed",
+    "total_vulnerabilities": 0,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "99c45cf083368b77",
+    "target": "10.129.103.133",
+    "start_time": "2026-01-22T05:22:17.243351",
+    "end_time": "2026-01-22T05:24:20.813251",
+    "status": "completed",
+    "total_vulnerabilities": 1,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "1b1f79d596dc932c",
+    "target": "10.129.30.22",
+    "start_time": "2026-01-22T04:50:56.077896",
+    "end_time": "2026-01-22T04:52:55.234768",
+    "status": "completed",
+    "total_vulnerabilities": 1,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "1b8bfc6e71b090cb",
+    "target": "10.129.101.239",
+    "start_time": "2026-01-21T21:16:50.121132",
+    "end_time": "2026-01-21T21:19:35.545737",
+    "status": "completed",
+    "total_vulnerabilities": 1,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "7e7bfa11da05648b",
+    "target": "10.129.100.29",
+    "start_time": "2026-01-21T11:43:26.912010",
+    "end_time": "2026-01-21T11:46:33.150988",
+    "status": "completed",
+    "total_vulnerabilities": 0,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "b752505157b24e01",
+    "target": "10.129.100.29",
+    "start_time": "2026-01-21T10:56:45.536419",
+    "end_time": "2026-01-21T10:58:09.273556",
+    "status": "completed",
+    "total_vulnerabilities": 0,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "5ae9bf5eebc682de",
+    "target": "10.129.100.29",
+    "start_time": "2026-01-21T09:18:39.673327",
+    "end_time": "2026-01-21T09:21:14.910990",
+    "status": "completed",
+    "total_vulnerabilities": 0,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "291f1851c5d60385",
+    "target": "10.129.100.29",
+    "start_time": "2026-01-21T08:11:03.455617",
+    "end_time": "2026-01-21T08:12:39.254016",
+    "status": "completed",
+    "total_vulnerabilities": 0,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "7895b71c5a47e053",
+    "target": "10.129.98.105",
+    "start_time": "2026-01-20T18:41:16.673243",
+    "end_time": "2026-01-20T18:44:05.399221",
+    "status": "completed",
+    "total_vulnerabilities": 0,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "0416ba8e45dfb317",
+    "target": "10.129.98.105",
+    "start_time": "2026-01-20T18:32:51.456444",
+    "end_time": "2026-01-20T18:33:30.630020",
+    "status": "completed",
+    "total_vulnerabilities": 0,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "2404356432ba8093",
+    "target": "10.129.98.72",
+    "start_time": "2026-01-20T13:47:30.409509",
+    "end_time": "2026-01-20T13:48:09.373556",
+    "status": "completed",
+    "total_vulnerabilities": 0,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "e7a5bd5a5e1127e5",
+    "target": "10.129.98.72",
+    "start_time": "2026-01-20T13:46:00.476471",
+    "end_time": "2026-01-20T13:47:00.021058",
+    "status": "completed",
+    "total_vulnerabilities": 0,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "c6d9a7573d8207b9",
+    "target": "10.129.98.72",
+    "start_time": "2026-01-20T13:26:43.288018",
+    "end_time": "2026-01-20T13:26:52.237023",
+    "status": "completed",
+    "total_vulnerabilities": 0,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "cfba80dc465f1469",
+    "target": "10.129.98.72",
+    "start_time": "2026-01-20T12:42:10.043232",
+    "end_time": "2026-01-20T12:42:33.916431",
+    "status": "completed",
+    "total_vulnerabilities": 0,
+    "critical_vulnerabilities": 0,
+    "high_vulnerabilities": 0,
+    "risk_score": 0.0
+  },
+  {
+    "scan_id": "6d966081821637ff",
+    "target": "127.0.0.1",
+    "start_time": "2026-01-20T11:15:24.081323",
+    "end_time": "2026-01-20T11:18:49.371231",
+    "status": "completed",
+    "total_vulnerabilities": 15,
+    "critical_vulnerabilities": 8,
+    "high_vulnerabilities": 6,
+    "risk_score": 76.66
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "scan_id": "b752505157b24e01",
+  "target": "10.129.100.29",
+  "start_time": "2026-01-21T10:56:45.536419",
+  "end_time": "2026-01-21T10:58:09.273556",
+  "duration": 83.737137,
+  "status": "completed",
+  "host_status": "up",
+  "hostname": null,
+  "open_ports": [
+    {
+      "port": 21,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "ftp"
+    }
+  ],
+  "services": [],
+  "os_info": null,
+  "cves": [],
+  "subdomains": [],
+  "directories": [],
+  "credentials": [],
+  "total_ports_scanned": 1,
+  "total_vulnerabilities": 0,
+  "critical_vulnerabilities": 0,
+  "high_vulnerabilities": 0,
+  "medium_vulnerabilities": 0,
+  "low_vulnerabilities": 0,
+  "risk_score": 0.0,
+  "errors": [],
+  "warnings": []
+}

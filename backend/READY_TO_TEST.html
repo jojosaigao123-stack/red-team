@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✅ Stealth 功能已就绪 - 开始测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .header .emoji {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        
+        .status {
+            background: #f0fff4;
+            border: 2px solid #48bb78;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .status h2 {
+            color: #22543d;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .status ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .status li {
+            padding: 8px 0;
+            color: #2f855a;
+            font-size: 1.1em;
+        }
+        
+        .status li:before {
+            content: "✅ ";
+            margin-right: 10px;
+        }
+        
+        .action-box {
+            background: #edf2f7;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .action-box h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .action-box ol {
+            padding-left: 20px;
+            color: #4a5568;
+        }
+        
+        .action-box li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            text-align: center;
+            display: block;
+            margin: 20px auto;
+            max-width: 300px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .test-targets {
+            background: #fff5f5;
+            border: 2px solid #fc8181;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .test-targets h3 {
+            color: #742a2a;
+            margin-bottom: 15px;
+        }
+        
+        .test-targets .target {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #fc8181;
+        }
+        
+        .test-targets .target strong {
+            color: #2d3748;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .test-targets .target code {
+            background: #f7fafc;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #e53e3e;
+        }
+        
+        .expected-log {
+            background: #1a202c;
+            color: #48bb78;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+        
+        .expected-log .highlight {
+            color: #fbd38d;
+            font-weight: bold;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #718096;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="emoji">🎉</div>
+            <h1>Stealth 功能已就绪！</h1>
+            <p style="color: #718096; font-size: 1.1em;">所有反反爬虫功能已安装并集成完成</p>
+        </div>
+        
+        <div class="status">
+            <h2>✅ 安装状态</h2>
+            <ul>
+                <li>playwright-stealth 2.0.0 已安装</li>
+                <li>后端服务已重启（进程 ID: 31）</li>
+                <li>人类行为模拟已集成</li>
+                <li>增强的浏览器指纹已配置</li>
+            </ul>
+        </div>
+        
+        <a href="http://localhost:8000" class="btn" target="_blank">
+            🚀 打开扫描器
+        </a>
+        
+        <div class="action-box">
+            <h3>📋 测试步骤</h3>
+            <ol>
+                <li><strong>刷新浏览器</strong>：确保加载最新版本</li>
+                <li><strong>输入测试目标</strong>：<code>http://testphp.vulnweb.com/</code></li>
+                <li><strong>不勾选"使用视觉模式"</strong>（推荐先用 DOM 模式）</li>
+                <li><strong>点击"开始扫描"</strong></li>
+                <li><strong>观察日志</strong>：查找 <code>[Stealth]</code> 提示</li>
+            </ol>
+        </div>
+        
+        <div class="test-targets">
+            <h3>🎯 推荐测试目标</h3>
+            
+            <div class="target">
+                <strong>1. 简单目标（推荐先测试）</strong>
+                <code>http://testphp.vulnweb.com/</code>
+                <p style="margin-top: 8px; color: #718096;">用于验证基本功能，应该能爬取多个页面并发现漏洞</p>
+            </div>
+            
+            <div class="target">
+                <strong>2. 中等目标</strong>
+                <code>http://www.baidu.com</code>
+                <p style="margin-top: 8px; color: #718096;">测试技术栈识别功能</p>
+            </div>
+            
+            <div class="target">
+                <strong>3. 强反爬虫目标</strong>
+                <code>https://www.stiei.edu.cn/</code>
+                <p style="margin-top: 8px; color: #718096;">原始目标，测试 Stealth 功能是否有效</p>
+            </div>
+        </div>
+        
+        <div class="action-box" style="margin-top: 20px;">
+            <h3>🔍 预期日志输出</h3>
+            <div class="expected-log">
+[INFO] 开始扫描目标: http://testphp.vulnweb.com/
+[INFO] 正在启动浏览器...
+<span class="highlight">[Stealth] Playwright Stealth 已启用</span>  ← 关键！
+[INFO] 浏览器启动成功
+[INFO] 正在访问: http://testphp.vulnweb.com/
+[INFO] 等待页面完全加载...
+<span class="highlight">[INFO] 模拟人类浏览行为...</span>  ← 人类行为模拟
+[INFO] DOM模式: 检测到 15 个可点击元素
+[页面] 链接: 28, 表单: 2
+[技术栈] 服务器: Apache, 语言: PHP
+[漏洞] [MEDIUM] 缺少安全响应头
+...
+            </div>
+        </div>
+        
+        <div class="action-box" style="background: #fffaf0; border: 2px solid #ed8936; margin-top: 20px;">
+            <h3 style="color: #7c2d12;">⚠️ 验证 Stealth 是否生效</h3>
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="padding: 8px 0; color: #744210;">✓ 日志中出现 <code>[Stealth] Playwright Stealth 已启用</code></li>
+                <li style="padding: 8px 0; color: #744210;">✓ 页面加载时间较长（5-12秒）</li>
+                <li style="padding: 8px 0; color: #744210;">✓ 日志显示"模拟人类浏览行为"</li>
+                <li style="padding: 8px 0; color: #744210;">✓ 能够成功爬取链接和元素</li>
+                <li style="padding: 8px 0; color: #744210;">✓ 不会立即结束（0页面，0秒）</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>📚 查看详细文档：</p>
+            <p>
+                <a href="file:///D:/github-project/red-team/backend/TEST_INSTRUCTIONS.md" style="color: #667eea;">TEST_INSTRUCTIONS.md</a> | 
+                <a href="file:///D:/github-project/red-team/backend/CURRENT_STATUS.md" style="color: #667eea;">CURRENT_STATUS.md</a> | 
+                <a href="file:///D:/github-project/red-team/backend/STEALTH_FEATURES.md" style="color: #667eea;">STEALTH_FEATURES.md</a>
+            </p>
+            <p style="margin-top: 15px;">后端服务运行在：<strong>http://localhost:8000</strong></p>
+        </div>
+    </div>
+</body>
+</html>

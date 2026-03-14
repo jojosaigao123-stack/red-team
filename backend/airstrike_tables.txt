@@ -1,0 +1,11 @@
+avatar_btn_user
+userid
+UserManager
+userAgent
+user_target
+user_menu
+userinfo
+user
+userAgereement
+userChoose
+username

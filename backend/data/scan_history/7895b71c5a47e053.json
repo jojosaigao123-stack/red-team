@@ -1,0 +1,33 @@
+{
+  "scan_id": "7895b71c5a47e053",
+  "target": "10.129.98.105",
+  "start_time": "2026-01-20T18:41:16.673243",
+  "end_time": "2026-01-20T18:44:05.399221",
+  "duration": 168.725978,
+  "status": "completed",
+  "host_status": "up",
+  "hostname": null,
+  "open_ports": [
+    {
+      "port": 23,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "telnet"
+    }
+  ],
+  "services": [],
+  "os_info": null,
+  "cves": [],
+  "subdomains": [],
+  "directories": [],
+  "credentials": [],
+  "total_ports_scanned": 1,
+  "total_vulnerabilities": 0,
+  "critical_vulnerabilities": 0,
+  "high_vulnerabilities": 0,
+  "medium_vulnerabilities": 0,
+  "low_vulnerabilities": 0,
+  "risk_score": 0.0,
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,28 @@
+{
+  "scan_id": "cfba80dc465f1469",
+  "target": "10.129.98.72",
+  "start_time": "2026-01-20T12:42:10.043232",
+  "end_time": "2026-01-20T12:42:33.916431",
+  "duration": 23.873199,
+  "status": "completed",
+  "host_status": "down",
+  "hostname": null,
+  "open_ports": [],
+  "services": [],
+  "os_info": null,
+  "cves": [],
+  "subdomains": [],
+  "directories": [],
+  "credentials": [],
+  "total_ports_scanned": 0,
+  "total_vulnerabilities": 0,
+  "critical_vulnerabilities": 0,
+  "high_vulnerabilities": 0,
+  "medium_vulnerabilities": 0,
+  "low_vulnerabilities": 0,
+  "risk_score": 0.0,
+  "errors": [],
+  "warnings": [
+    "主机 10.129.98.72 可能不在线"
+  ]
+}

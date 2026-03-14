@@ -1,0 +1,51 @@
+{
+  "scan_id": "1b1f79d596dc932c",
+  "target": "10.129.30.22",
+  "start_time": "2026-01-22T04:50:56.077896",
+  "end_time": "2026-01-22T04:52:55.234768",
+  "duration": 119.156872,
+  "status": "completed",
+  "host_status": "up",
+  "hostname": null,
+  "open_ports": [
+    {
+      "port": 135,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "msrpc"
+    },
+    {
+      "port": 139,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "netbios-ssn"
+    },
+    {
+      "port": 445,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "microsoft-ds"
+    },
+    {
+      "port": 5985,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "http"
+    }
+  ],
+  "services": [],
+  "os_info": null,
+  "cves": [],
+  "subdomains": [],
+  "directories": [],
+  "credentials": [],
+  "total_ports_scanned": 4,
+  "total_vulnerabilities": 1,
+  "critical_vulnerabilities": 0,
+  "high_vulnerabilities": 0,
+  "medium_vulnerabilities": 0,
+  "low_vulnerabilities": 0,
+  "risk_score": 0.0,
+  "errors": [],
+  "warnings": []
+}

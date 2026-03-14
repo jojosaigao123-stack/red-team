@@ -1,0 +1,12 @@
+Server: CloudFront
+
+All Headers:
+Connection: close
+Content-Length: 915
+Content-Type: text/html
+Date: Sun, 18 Jan 2026 06:11:17 GMT
+Server: CloudFront
+Via: 1.1 1a14b40ef6c4ba4b405703e2217e79c6.cloudfront.net (CloudFront)
+X-Amz-Cf-Id: VaLVgjGh2oXMZ4TFHW3uwBHGc1lwn6TBB9E1q29fv1HL007XJ8cmBw==
+X-Amz-Cf-Pop: NRT20-P1
+X-Cache: Error from cloudfront
